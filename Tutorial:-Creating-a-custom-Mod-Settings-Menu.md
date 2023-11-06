@@ -1,6 +1,8 @@
+#### This tutorial is still WIP and is not finished! 
+
 The Mod Settings Menu is a new feature included in the LE1 Community Patch that allows you to customize some aspects of the game at runtime based on user preference. It is designed to match the functionality found in the mod menu in the LE3 Community Patch. The mod settings menu allows you to update plot bools and integers at any time within the game, which allows you to alter almost anything in game through custom sequences or dialogue checks. Just like the LE3 version, it is designed to be extensible by other mod authors to allow you to customize your own mod's behavior. If you have worked with the mod menu for LE3 before, you will find the functionality very similar, just with a different method of setting up your menu. 
 
-A set of template mod menu files can be found as an optional download in the LE1 Community Patch.
+A set of template mod menu files can be found as an optional download in the LE1 Community Patch. (This file is not available yet as of this writing)
 
 ### Prerequisites
 
