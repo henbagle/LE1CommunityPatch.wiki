@@ -7,9 +7,9 @@ A set of template mod menu files can be found as an optional download in the LE1
 You should be familiar with the following concepts at a basic level before starting to work on a custom mod menu.
 
 - Adding new strings to the game via a TLK table
-- Plot management, specifically working with booleans and conditionals (see [[Introduction to Plot Management](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Introduction-to-Plot-Management)](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Introduction-to-Plot-Management) tutorial)
+- Plot management, specifically working with booleans and conditionals (see [Introduction to Plot Management](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Introduction-to-Plot-Management) tutorial)
 - The very basics of creating a custom UnrealScript class. You do not need to write any actual UnrealScript to make a mod menu
-- Coalesced editing in LE1 through the [[M3CD coalesced delta](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md)](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) feature
+- Coalesced editing in LE1 through the [M3CD coalesced delta](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) feature
 - Sequence editing, to allow your settings to affect the game
 
 ### Adding Submenus
@@ -32,7 +32,7 @@ A new file with custom submenu set up. The exports nested under export 1 are wha
 
 Your new submenu class now must be installed into the settings menu framework to show up in the "top level" of submenus. You may skip this step if your submenu will be accessed from within another menu you are working on.
 
-This step happens entirely within a text editor, using the new [[M3CD Coalesced Delta feature](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md)](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) of the ME3Tweaks Mod Manager. Please read the tutorial on that feature for more details of how to set it up.
+This step happens entirely within a text editor, using the new [M3CD Coalesced Delta feature](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) of the ME3Tweaks Mod Manager. Please read the tutorial on that feature for more details of how to set it up.
 
 Add the following section to your .M3CD file to install your submenu into the top level settings menu:
 
