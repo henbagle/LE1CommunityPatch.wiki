@@ -4,7 +4,7 @@ The Mod Settings Menu is a new feature included in the LE1 Community Patch that 
 
 A set of template mod menu files can be found as an optional download in the LE1 Community Patch. (This file is not available yet as of this writing)
 
-### Prerequisites
+# Prerequisites
 
 You should be familiar with the following concepts at a basic level before starting to work on a custom mod menu.
 
@@ -26,13 +26,13 @@ You should be familiar with the following concepts at a basic level before start
 >
 > If both an "sr" and an "s" value are provided to the same element, the string written in coalesced will override and be shown. 
 
-### Adding Submenus
+# Adding Submenus
 
 Each mod using the mod menu will have it's own top level submenu. For some mods, like the LE1 Community Patch, this is all you will need. More complicated mods may require additional submenus nested within your mod's menu to better organize the settings. An extreme example would be Project Variety for LE3, which uses a large number of submenus to customize character appearances in nearly every scene of the game. **Plan your submenu structure before you start creating menus.** 
 
 You need to create a package file in your mod that contains all of your submenus. This should not be a level file. I would recommend this file being dedicated to your menu settings. For this example, this file is called `TemplateMod_ModSettingsSubmenus.pcc` and lives in my CookedPCConsole folder in my mod's DLC folder. 
 
-### 1. Create a New Class 
+# 1. Create a New Class 
 
 Each submenu will be it's own class, a subclass of the `ModSettingsSubmenu` class that is shipped with LE1CP. Clone over the `ModSettingsSubmenu_Template` class from the template mod into your submenu PCC using the Clone all References option. Extra data getting pulled over is expected, this can be safely ignored.
 
@@ -42,7 +42,7 @@ The submenu class name must be globally unique. The easiest way to rename it is 
 
 A new file with custom submenu set up. The exports nested under export 1 are what get cloned over, exports 77 and 78 are the custom submenu for this mod.
 
-### 2. Install the Top Level Submenu in Coalesced
+# 2. Install the Top Level Submenu in Coalesced
 
 Your new submenu class now must be installed into the settings menu framework to show up in the "top level" of submenus. You may skip this step if your submenu will be accessed from within another menu you are working on.
 
@@ -75,7 +75,7 @@ Once this coalesced file is configured properly, you should now be able to apply
 
 ![installed top level menu](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/installed%20top%20level%20menu.png?raw=true)
 
-### 3. Configure your Submenu
+# 3. Configure your Submenu
 
 Your submenu can be configured in one of two ways. Both methods work the exact same, but the method you use to edit it is up to you.
 
@@ -84,7 +84,7 @@ Your submenu can be configured in one of two ways. Both methods work the exact s
 
 This guide will use the Script Editor tab/properties to edit, as it provides syntax highlighting, but the data struct format would be the same for coalesced. An example of coalesced format will be shown at the end.
 
-#### Configuring the Menu
+## Configuring the Menu
 
 Your menu class itself has several fields that need to be set. Primarily, this is the Title and Subtitle fields that are shown at the top of the menu. The following fields are available for configuration on the ModSettingsSubmenu class:
 
@@ -99,7 +99,7 @@ Your menu class itself has several fields that need to be set. Primarily, this i
 | defaultActionText | TLK stringref               | The default action text that will be displayed on menu items that provide no action text. |
 | menuItems         | Array of ModSettingItemData | An array of all menu items that are in this menu             |
 
-#### Configuring the Settings
+## Configuring the Settings
 
 The menuItems array will be populated with the settings for your mod, in the ModSettingItemData class format. The format for an item is listed below. You will likely not need every field for most menu items, no field is required.
 
@@ -146,7 +146,7 @@ Settings, and other actions that can take place, are represented as menu items w
 
 Your top level mod menu that you installed into the coalesced at the start of the tutorial is, itself, a ModSettingItemData, so any of the available fields can also be applied to it.
 
-##### A simple boolean setting
+### A simple boolean setting
 
 A common setting that we will use as a basic example is a boolean mod setting that can either be on or off. The plot bool id that we want to set the state of is bool id 2079. For this setting, we will have two menu items. 
 
@@ -188,9 +188,9 @@ This will result in a setting that looks more or less like the following and tog
 
 Conditionals can be used to enable more advanced behavior. For example, you could configure a setting to be greyed out when playing as FemShep to create a setting that modifies BroShep's mesh.
 
-#### Other Techniques
+## Other Techniques
 
-##### Working with Plot Ints
+### Working with Plot Ints
 
 Working with plot ints is the same as conditionals or booleans, but instead of just specifying the ID of the plot variable, you also need to specify the value you are looking for or want to set. Wherever a plot int will be referenced, the PlotIntSetting struct will be used.
 
@@ -207,7 +207,7 @@ For ApplySettingInts, the menu item will set the given plot int to the given val
 
 ![ints](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/ints.png?raw=true)
 
-##### Working with Images
+### Working with Images
 
 Multiple images can be added to any menu item, however they are little bastards and must be set up very precisely. Unfortunately, each image needs to be referenced in it's own SWF. You will need to have the JPEXS Flash Decompiler installed to configure images. I suggest having your own package file for images, however they can be in any file you'd like (just not a level file)
 
@@ -227,13 +227,13 @@ Go to the `DefineExternalImage2` item under the images folder.  Right click, and
 
 At this point, you can save the swf file and re-import it back into your package file with the "Import Saved File" button in LEX. With any luck, your image will be properly referenceable in your menu item.
 
-##### Working with the ConfigDelta file
+### Working with the ConfigDelta file
 
 Modders coming from LE2 and LE3 may find it easier to configure the mod settings menu through the .m3cd coalesced delta file, instead of default properties. The exact same data structures are used in either case. Below is a snippet from an .m3cd file that is used to configure a submenu with the exact same boolean example as was used above. All field work the exact same.
 
 ```todo```
 
-##### Nesting Submenus
+### Nesting Submenus
 
 You can add additional submenus to your top level mod menu to provide additional control over the organization of your configuration options. For example, you could have a submenu to select one of many options for an integer plot var. Or, you could provide a menu that offers several specific options for a character's outfit. 
 
@@ -245,7 +245,7 @@ To get into your new submenu from your top level mod menu (or any other menu), y
 
 As part of a coalesced menuItem: `SubMenuClassName="TemplateMod_ModSettingsSubmenus.MyNewSubmenu"`
 
-##### Compatibility with other mods
+### Compatibility with other mods
 
 One feature exists that allows you to configure the visibility of settings based on the presence of other mods. This allows you to customize your setting behavior to allow for compatibility when other mods may override. The `displayRequiredPackageExports` property allows you to put in some fully instanced paths to package exports. If they are all visible, the item will be displayed. You can prepend each string with a "!" to invert the behavior, and only display if the export is not present in the game.
 
@@ -253,7 +253,7 @@ You can use this to depend on the presence of a mods GlobalTlk file, which is re
 
 For example, `displayRequiredPackageExports = ("DLC_MOD_DiversityLE1_GlobalTlk.GlobalTlk_tlk")` will configure the menu item to only be visible when the LE1 Diversity Project mod is installed. The community patch uses this feature to disable settings that are entirely overridden by LE1DP.
 
-### 4. Affect the game with your settings
+# 4. Affect the game with your settings
 
 Since our setting states are simple plot variables, you can reference them anywhere the game interacts with the plot system. Typically, that is either going to be in level sequencing or conditionals. But you could in theory tie your settings into the quest system, dialogues, planet visibility, etc. We will not be going in depth on how these systems work as it's out of the scope of this tutorial.
 
