@@ -16,13 +16,13 @@ You should be familiar with the following concepts at a basic level before start
 >
 > **A note on strings**
 >
-> Nearly all fields in the menu framework that display user-facing text, such as titles, descriptions, button text, etc, can be set as a TLK string reference, or by writing strings directly in the coalesced file (or default properties block). For example, in the submenu class, `srTitle` sets the string reference for the title of a submenu, an example value would be 200050, which references a string in the TLK table. The field `sTitle` is also available, an example value would be the string "My Submenu". This would let you set the title by editing the string in your coalesced instead of the TLK table.
+> Nearly all fields in the menu framework that display user-facing text, such as titles, descriptions, button text, etc, can be set as a TLK string reference, or by writing strings directly in the coalesced file (or default properties block). For example, in the submenu class, `srTitle` sets the string reference for the title of a submenu, an example value would be 200050, which references a string in the TLK table. The field `sTitle` is also available". This would let you set the title by editing the string in your coalesced instead of the TLK table.
 >
 > This tutorial will use `sTitle` and equivalents as it makes for a better example.
 >
 > We recommend all user-facing strings be stored in the TLK table and referenced via the "sr" variant of the fields. This allows your mod to be localized to other languages in the future. The direct string fields can however be very useful when developing your mod to keep track of what is what. If your mod will never be localized into another language it may be easier to use the "s" variant of the fields.
 >
-> If both an "sr" and an "s" value are provided to the same element, the string written in coalesced will override and be shown. 
+> If both an "sr" and an "s" value are provided to the same element, the direct string will override and be shown rather than the string reference. 
 
 # Adding Submenus
 
