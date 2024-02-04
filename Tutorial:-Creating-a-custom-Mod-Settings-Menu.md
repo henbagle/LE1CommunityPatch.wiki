@@ -9,9 +9,9 @@ A set of template mod menu files can be found as an optional download in the LE1
 You should be familiar with the following concepts at a basic level before starting to work on a custom mod menu.
 
 - Adding new strings to the game via a TLK table
-- Plot management, specifically working with booleans and conditionals (see [[Introduction to Plot Management](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Introduction-to-Plot-Management)](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Introduction-to-Plot-Management) tutorial)
+- Plot management, specifically working with booleans and conditionals (see [Introduction to Plot Management](https://github.com/ME3Tweaks/LegendaryExplorer/wiki/Introduction-to-Plot-Management) tutorial)
 - The very basics of creating a custom UnrealScript class. You do not need to write any actual UnrealScript to make a mod menu
-- Coalesced editing in LE1 through the [[M3CD coalesced delta](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md)](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) feature
+- Coalesced editing in LE1 through the [M3CD coalesced delta](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) feature
 - Sequence editing, to allow your settings to affect the game
 
 > [!NOTE]
@@ -38,7 +38,7 @@ Each submenu will be it's own class, a subclass of the `ModSettingsSubmenu` clas
 
 The submenu class name must be globally unique. The easiest way to rename it is by renaming the class in script editor and clicking 'Compile'. Alternatively you can rename both the class and it's defaults object in the Metadata tab. You should name the class something to do with your mod, or which submenu it will be. 
 
-![set up new class](https://github.com/henbagle/LE1CommunityPatch/assets/8151477/dfc2e753-2099-4c69-af3e-a3183b5f53fb)
+![set up new class](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/set%20up%20new%20class.png?raw=true)
 
 A new file with custom submenu set up. The exports nested under export 1 are what get cloned over, exports 77 and 78 are the custom submenu for this mod.
 
@@ -46,7 +46,7 @@ A new file with custom submenu set up. The exports nested under export 1 are wha
 
 Your new submenu class now must be installed into the settings menu framework to show up in the "top level" of submenus. You may skip this step if your submenu will be accessed from within another menu you are working on.
 
-This step happens entirely within a text editor, using the new [[M3CD Coalesced Delta feature](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md)](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) of the ME3Tweaks Mod Manager. Please read the tutorial on that feature for more details of how to set it up.
+This step happens entirely within a text editor, using the new [M3CD Coalesced Delta feature](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) of the ME3Tweaks Mod Manager. Please read the tutorial on that feature for more details of how to set it up.
 
 Add the following section to your .M3CD file to install your submenu into the top level settings menu:
 
@@ -73,7 +73,7 @@ Other fields are available to add to this menu item if needed, see the full docu
 
 Once this coalesced file is configured properly, you should now be able to apply your mod in the mod manager and see your menu installed, like the following image. This image uses the example stringrefs and images that are shipped in the template mod. Editing the stringref of the matching field in the coalesced will update the text as shown.
 
-![installed top level menu](https://github.com/henbagle/LE1CommunityPatch/assets/8151477/10ea0849-656a-4759-83a5-ce2a7bc189d4)
+![installed top level menu](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/installed%20top%20level%20menu.png?raw=true)
 
 ### 3. Configure your Submenu
 
@@ -128,8 +128,8 @@ The menuItems array will be populated with the settings for your mod, in the Mod
 | EnableBool                    | int                                  | An ID of plot bool that will be used to determine if this menu item should be greyed out or not. False is greyed out, true is enabled and usable. As above, negative ID flips the behavior. |
 | EnableInt                     | PlotIntSetting                       | Plot integer value that will be used to determine if this menu item should be greyed out. See "Working with Plot Ints" |
 | Images                        | Array of strings                     | A list of full instanced paths to images that will be displayed and can be cycled through when this setting is selected. Images need to be in SWF format. See "Working with Images" below |
-| SubMenuClassName              | string                               | The class name as a string of a submenu to be opened when this menu item is activated |
-| SubmenuClass                  | Class, subtype of ModSettingsSubmenu | The class of a submenu to be opened when this menu item is activated |
+| SubMenuClassName              | string                               | The class name as a string of a submenu to be opened when this menu item is activated. Should be used when configuring in coalesced. |
+| SubmenuClass                  | Class, subtype of ModSettingsSubmenu | The class of a submenu to be opened when this menu item is activated. Should be used when configuring in DefaultProperties |
 | inlineSubmenu                 | bool                                 | ???                                                          |
 | disabled                      | bool                                 | A direct boolean value to override whether this menu item should be greyed or not. True means greyed out. |
 | hidden                        | bool                                 | A direct boolean value to override whether this menu item should be hidden or not. True means hidden. |
@@ -138,10 +138,13 @@ The menuItems array will be populated with the settings for your mod, in the Mod
 
 This is how each of the text fields will show up in the mod menu:
 
-<img width="962" alt="what the fields look like" src="https://github.com/henbagle/LE1CommunityPatch/assets/8151477/28f16df8-eca7-4d3d-9c5f-91cedd5cb539">
+![what the fields look like](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/what%20the%20fields%20look%20like.png?raw=true)
+
 
 
 Settings, and other actions that can take place, are represented as menu items within a submenu. The various plot variable settings, primarily the three Disable fields and the three ApplySetting fields, are used to set and react to setting status. Each state of a setting will need to be represented as it's own menu item. Menu items can also be set to open additional submenus, which can help you further organize your settings.
+
+Your top level mod menu that you installed into the coalesced at the start of the tutorial is, itself, a ModSettingItemData, so any of the available fields can also be applied to it.
 
 ##### A simple boolean setting
 
@@ -156,7 +159,7 @@ One is the "off" state. When we press the button on this state, we want bool id 
                   sActionText = "Enable", 
                   sDescriptionTitleText = "Description Title", 
                   sDescriptionText = "Change Me!", 
-                  Images = ("GUI_MOD_Template.Images_Example"), 
+                  Images = ("GUI_MOD_TemplateMod.Images_Example"), 
                   ApplySettingBools = (2079), 
                   DisplayBool = -2079
                  },
@@ -171,7 +174,7 @@ The other is the "on" state, which will set the same plot variable to false when
                   sActionText = "Disable", 
                   sDescriptionTitleText = "Description Title", 
                   sDescriptionText = "Change Me! This setting is enabled.", 
-                  Images = ("GUI_MOD_Template.Images_Example"), 
+                  Images = ("GUI_MOD_TemplateMod.Images_Example"), 
                   ApplySettingBools = (-2079), 
                   DisplayBool = 2079
                  }
@@ -181,8 +184,7 @@ These two menu items typically would have similar text strings and images. By se
 
 This will result in a setting that looks more or less like the following and toggles the state of bool 2079:
 
-<img width="962" alt="example boolean setting" src="https://github.com/henbagle/LE1CommunityPatch/assets/8151477/bf6f76ce-2b3f-4ae9-a89e-2ef97f86aef0">
-
+![example boolean setting](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/example%20boolean%20setting.png?raw=true)
 
 Conditionals can be used to enable more advanced behavior. For example, you could configure a setting to be greyed out when playing as FemShep to create a setting that modifies BroShep's mesh.
 
@@ -203,12 +205,27 @@ For DisplayInt and EnableInt, the menu item will only be shown if the plot id ma
 
 For ApplySettingInts, the menu item will set the given plot int to the given value.
 
-<img width="296" alt="ints" src="https://github.com/henbagle/LE1CommunityPatch/assets/8151477/3302d728-e3f8-47bc-871a-cc30789d4184">
-
+![ints](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/ints.png?raw=true)
 
 ##### Working with Images
 
-Todo
+Multiple images can be added to any menu item, however they are little bastards and must be set up very precisely. Unfortunately, each image needs to be referenced in it's own SWF. You will need to have the JPEXS Flash Decompiler installed to configure images. I suggest having your own package file for images, however they can be in any file you'd like (just not a level file)
+
+Clone the "Images_Example" export from the GUI_MOD_TemplateMod.pcc file in the template settings mod into your images file. You must clone the GfxMovieInfo export. This will pull the associated Texture2D export along with it.
+
+Each image must have a unique name, and it must match the export name of the Texture2D. Rename both exports, you must leave the "_I1" after the name of the Texture2D. At this point, you can replace the texture with your desired image. Images must be in a 1024x512 resolution and be stored in DXT1 format.
+
+![renamed image](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/renamed%20image.png?raw=true)
+
+Next, open the GfxMovieInfo export through the Scaleform tab. Go to `ExporterInfo` under the others folder and click edit at the bottom right. Change the swfName property to exactly match the name of your GfxMovieInfo export. Press save.
+
+![swf name](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/swf%20name.png?raw=true)
+
+Go to the `DefineExternalImage2` item under the images folder.  Right click, and go into Raw Edit. Change the fileName property to exactly match the name of your Texture2D export. You must leave the ".tga" at the end. Press save. Hopefully the image will now show up within JPEXS, but it may still work if it does not.
+
+![swf image](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/swf%20image.png?raw=true)
+
+At this point, you can save the swf file and re-import it back into your package file with the "Import Saved File" button in LEX. With any luck, your image will be properly referenceable in your menu item.
 
 ##### Working with the ConfigDelta file
 
@@ -216,10 +233,30 @@ Modders coming from LE2 and LE3 may find it easier to configure the mod settings
 
 ```todo```
 
+##### Nesting Submenus
+
+You can add additional submenus to your top level mod menu to provide additional control over the organization of your configuration options. For example, you could have a submenu to select one of many options for an integer plot var. Or, you could provide a menu that offers several specific options for a character's outfit. 
+
+To create a new submenu, you simply need to clone over the template submenu again into your Submenus file and rename the class to be unique as you did above. Then, configure this menu like normal.
+
+To get into your new submenu from your top level mod menu (or any other menu), you simply need to set the SubmenuClass field on a menu item. Activating this menu item will then enter into your new submenu. If configuring your menus in UnrealScript, you can directly reference the class itself in the DefaultProperties block. With coalesced, you will instead need to set the SubMenuClassName field with the full instanced path + package name as you did above. The class name will be resolved to an actual reference to the class at runtime.
+
+![nesting submenus](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/nesting%20submenus.png?raw=true)
+
+As part of a coalesced menuItem: `SubMenuClassName="TemplateMod_ModSettingsSubmenus.MyNewSubmenu"`
+
+##### Compatibility with other mods
+
+One feature exists that allows you to configure the visibility of settings based on the presence of other mods. This allows you to customize your setting behavior to allow for compatibility when other mods may override. The `displayRequiredPackageExports` property allows you to put in some fully instanced paths to package exports. If they are all visible, the item will be displayed. You can prepend each string with a "!" to invert the behavior, and only display if the export is not present in the game.
+
+You can use this to depend on the presence of a mods GlobalTlk file, which is required for every DLC mod and will always be loaded by the game. 
+
+For example, `displayRequiredPackageExports = ("DLC_MOD_DiversityLE1_GlobalTlk.GlobalTlk_tlk")` will configure the menu item to only be visible when the LE1 Diversity Project mod is installed. The community patch uses this feature to disable settings that are entirely overridden by LE1DP.
+
 ### 4. Affect the game with your settings
 
 Since our setting states are simple plot variables, you can reference them anywhere the game interacts with the plot system. Typically, that is either going to be in level sequencing or conditionals. But you could in theory tie your settings into the quest system, dialogues, planet visibility, etc. We will not be going in depth on how these systems work as it's out of the scope of this tutorial.
 
 To make "instant reloading" of settings work nicely in level files, the mod menu fires the remote event `re_settings` whenever it is closed. If your sequencing is programmed properly, this allows you to instantly see the result of, for example, a material swap that is applied by your setting, without reloading the game.
 
-<img width="653" alt="sequencing" src="https://github.com/henbagle/LE1CommunityPatch/assets/8151477/b375a80b-d2c9-42d0-8614-f6818e74d42d">
+![sequencing](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/sequencing.png?raw=true)
