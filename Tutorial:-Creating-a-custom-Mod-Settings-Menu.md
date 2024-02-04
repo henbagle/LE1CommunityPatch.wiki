@@ -1,8 +1,6 @@
-#### This tutorial is still WIP and is not finished! 
-
 The Mod Settings Menu is a new feature included in the LE1 Community Patch that allows you to customize some aspects of the game at runtime based on user preference. It is designed to match the functionality found in the mod menu in the LE3 Community Patch. The mod settings menu allows you to update plot bools and integers at any time within the game, which allows you to alter almost anything in game through custom sequences or dialogue checks. Just like the LE3 version, it is designed to be extensible by other mod authors to allow you to customize your own mod's behavior. If you have worked with the mod menu for LE3 before, you will find the functionality very similar, just with a different method of setting up your menu. 
 
-A set of template mod menu files can be found as an optional download in the LE1 Community Patch. (This file is not available yet as of this writing)
+A set of template mod menu files can be found as an optional download in the LE1 Community Patch.
 
 # Prerequisites
 
@@ -189,6 +187,19 @@ This will result in a setting that looks more or less like the following and tog
 Conditionals can be used to enable more advanced behavior. For example, you could configure a setting to be greyed out when playing as FemShep to create a setting that modifies BroShep's mesh.
 
 ## Other Techniques
+### Working with the ConfigDelta file
+
+Modders coming from LE2 and LE3 may find it easier to configure the mod settings menu through the [.m3cd coalesced delta file](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md), instead of default properties. The exact same data structures are used in either case. Below is a snippet from an .m3cd file that is used to configure a submenu with the exact same boolean example as was used above.
+
+You will need to specify the package file and export path in the header of your coalesced section, as below. All field work the exact same. Ensure your DefaultProperties block is empty when configuring with this method.
+
+```[BioUI.ini TemplateMod_ModSettingsSubmenus.ModSettingsSubmenu_Template]
+[BioUI.ini TemplateMod_ModSettingsSubmenus.ModSettingsSubmenu_Template]
+>sTitle="sTitle from coalesced"
+>sSubtitle="sSubtitle from coalesced"
++menuItems=(sLeftText="Example Coalesced Setting", sRightText="DISABLED", sActionText="Enable", sDescriptionTitleText="Description Title", sDescriptionText="This setting is configured in coalesced! This setting is disabled.", Images=("GUI_MOD_TemplateMod.Images_Example"), ApplySettingBools=(2082), DisplayBool=-2082)
++menuItems=(sLeftText="Example Coalesced Setting", sRightText="ENABLED", sActionText="Disable", sDescriptionTitleText="Description Title", sDescriptionText="This setting is configured in coalesced! This setting is enabled.", Images=("GUI_MOD_TemplateMod.Images_Example"), ApplySettingBools=(-2082), DisplayBool=2082)```
+```
 
 ### Working with Plot Ints
 
@@ -226,12 +237,6 @@ Go to the `DefineExternalImage2` item under the images folder.  Right click, and
 ![swf image](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/swf%20image.png?raw=true)
 
 At this point, you can save the swf file and re-import it back into your package file with the "Import Saved File" button in LEX. With any luck, your image will be properly referenceable in your menu item.
-
-### Working with the ConfigDelta file
-
-Modders coming from LE2 and LE3 may find it easier to configure the mod settings menu through the .m3cd coalesced delta file, instead of default properties. The exact same data structures are used in either case. Below is a snippet from an .m3cd file that is used to configure a submenu with the exact same boolean example as was used above. All field work the exact same.
-
-```todo```
 
 ### Nesting Submenus
 
