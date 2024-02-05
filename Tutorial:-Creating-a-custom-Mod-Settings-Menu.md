@@ -1,6 +1,6 @@
 The Mod Settings Menu is a new feature included in the LE1 Community Patch that allows you to customize some aspects of the game at runtime based on user preference. It is designed to match the functionality found in the mod menu in the LE3 Community Patch. The mod settings menu allows you to update plot bools and integers at any time within the game, which allows you to alter almost anything in game through custom sequences or dialogue checks. Just like the LE3 version, it is designed to be extensible by other mod authors to allow you to customize your own mod's behavior. If you have worked with the mod menu for LE3 before, you will find the functionality very similar, just with a different method of setting up your menu. 
 
-A set of template mod menu files can be found as an optional download in the LE1 Community Patch.
+A set of template mod menu files can be found as an optional download in the LE1 Community Patch ([NexusMods](https://www.nexusmods.com/masseffectlegendaryedition/mods/23?tab=files) - scroll to the bottom, [ModDB](https://www.moddb.com/mods/le1-community-patch/downloads/mod-settings-menu-template)).
 
 # Prerequisites
 
@@ -265,3 +265,9 @@ Since our setting states are simple plot variables, you can reference them anywh
 To make "instant reloading" of settings work nicely in level files, the mod menu fires the remote event `re_settings` whenever it is closed. If your sequencing is programmed properly, this allows you to instantly see the result of, for example, a material swap that is applied by your setting, without reloading the game.
 
 ![sequencing](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/sequencing.png?raw=true)
+
+## Issues?
+
+This tutorial is a wiki page, so feel free to edit it to make things more clear, add missing details, etc. Your changes may be reverted if they do not match existing style or have improper grammar.
+
+Any issues with this tutorial specifically (not with the template mod for example) can be opened in the issues tab of this repository with the Documentation tag.
