@@ -266,8 +266,7 @@ To make "instant reloading" of settings work nicely in level files, the mod menu
 
 ![sequencing](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/sequencing.png?raw=true)
 
-## Issues?
+# Issues?
+Any issues with this tutorial specifically (not with the template mod for example) can be opened in the issues tab of this repository with the Documentation tag. Issues with the mod settings menu or with the template mod should have the ModSettingsMenu tag.
 
 This tutorial is a wiki page, so feel free to edit it to make things more clear, add missing details, etc. Your changes may be reverted if they do not match existing style or have improper grammar.
-
-Any issues with this tutorial specifically (not with the template mod for example) can be opened in the issues tab of this repository with the Documentation tag.
