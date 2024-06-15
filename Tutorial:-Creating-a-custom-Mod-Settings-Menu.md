@@ -16,7 +16,7 @@ You should be familiar with the following concepts at a basic level before start
 >
 > **A note on strings**
 >
-> Nearly all fields in the menu framework that display user-facing text, such as titles, descriptions, button text, etc, can be set as a TLK string reference, or by writing strings directly in the coalesced file (or default properties block). For example, in the submenu class, `srTitle` sets the string reference for the title of a submenu, an example value would be 200050, which references a string in the TLK table. The field `sTitle` is also available". This would let you set the title by editing the string in your coalesced instead of the TLK table.
+> Nearly all fields in the menu framework that display user-facing text, such as titles, descriptions, button text, etc, can be set as a TLK string reference, or by writing strings directly in the coalesced file (or default properties block). For example, in the submenu class, `srTitle` sets the string reference for the title of a submenu. An example value would be 200050, an id which references a string in the TLK table. The field `sTitle` is also available. This would let you set the title by editing the string in your coalesced instead of the TLK table. For example, directly writing "My Test Item" instead of ID 200050.
 >
 > This tutorial will use `sTitle` and equivalents as it makes for a better example.
 >
@@ -28,13 +28,13 @@ You should be familiar with the following concepts at a basic level before start
 
 Each mod using the mod menu will have it's own top level submenu. For some mods, like the LE1 Community Patch, this is all you will need. More complicated mods may require additional submenus nested within your mod's menu to better organize the settings. An extreme example would be Project Variety for LE3, which uses a large number of submenus to customize character appearances in nearly every scene of the game. **Plan your submenu structure before you start creating menus.** 
 
-You need to create a package file in your mod that contains all of your submenus. This should not be a level file. I would recommend this file being dedicated to your menu settings. For this example, this file is called `TemplateMod_ModSettingsSubmenus.pcc` and lives in my CookedPCConsole folder in my mod's DLC folder. 
+You need to create a package file in your mod that contains all of your submenus. This should not be a level file. I would recommend this file being dedicated to your menu settings. For this example, this file is called `TemplateMod_ModSettingsSubmenus.pcc` and lives in my CookedPCConsole folder in my mod's DLC folder. Your package file should be called something else relevant to your mod.
 
 # 1. Create a New Class 
 
 Each submenu will be it's own class, a subclass of the `ModSettingsSubmenu` class that is shipped with LE1CP. Clone over the `ModSettingsSubmenu_Template` class from the template mod into your submenu PCC using the Clone all References option. Extra data getting pulled over is expected, this can be safely ignored.
 
-The submenu class name must be globally unique. The easiest way to rename it is by renaming the class in script editor and clicking 'Compile'. Alternatively you can rename both the class and it's defaults object in the Metadata tab. You should name the class something to do with your mod, or which submenu it will be. 
+**The submenu class name must be globally unique.** The easiest way to rename it is by renaming the class in script editor and clicking 'Compile'. Alternatively you can rename both the class and it's defaults object in the Metadata tab. You should name the class something to do with your mod, or which submenu it will be. 
 
 ![set up new class](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/set%20up%20new%20class.png?raw=true)
 
@@ -50,14 +50,14 @@ Add the following section to your .M3CD file to install your submenu into the to
 
 ```
 [BioUI.ini ModSettings_Submenus_LE1CP.ModSettingsSubmenu_Root]
-+menuItems=(srCenterText=78888723, srDescriptionTitleText=78888724, srDescriptionText=78888725, Images=("GUI_MOD_TemplateMod.Images_Example"), SubmenuClassName="TemplateMod_ModSettingsSubmenus.ModSettingsSubmenu_Template")
++menuItems=(srCenterText=78888723, srDescriptionTitleText=78888724, srDescriptionText=78888725, Images=("GUI_MOD_TemplateMod.Images_Example"), SubmenuClassName="TemplateMod_ModSettingsSubmenus.ModSettingsSubmenu_MySuperCoolMod")
 ```
 
-The menu item options need to be configured for your mod. The important one is SubmenuClassName.
+The menu item options in this coalesced block must configured to your mod for the menu to be installed correctly. SubmenuClassName, at a minimum, needs to be correct for your menu to work at all.
 
-**SubmenuClassName**: This should be the fully instanced path name of the class you just created, including PCC filename. This can be found in the metadata tab (Instanced Full Path), but you will need to append the full package file name, without file extension, to the start of this. 
+**SubmenuClassName**: This should be the in-memory path of the class you just created. This can be found in the metadata tab (In-Memory Path). Please remember that your class name must be renamed from the template class name that is shipped with the mod in step 1.
 
-For example, if your class was called "Submenu4" nested inside a package export called "MySubmenus" in the file "CoolModMenu.pcc", the path would be `CoolModMenu.MySubmenus.Submenu4`
+For example, if your class was called "Submenu4" nested inside a package export called "MySubmenus" in the file "CoolModMenu.pcc", the path would be `CoolModMenu.MySubmenus.Submenu4`.
 
 **srCenterText:** The TLK string ID for the name of this submenu
 
@@ -65,7 +65,10 @@ For example, if your class was called "Submenu4" nested inside a package export 
 
 **srDescriptionText:** The TLK string ID for the description that will show up when you select this submenu
 
-**Images:** A list of instanced full paths (including package name) for images that will show up when selecting this submenu. See the below section on Images.
+**Images:** A list of in-memory paths for images that will show up when selecting this submenu. See the below section on Images.
+
+> [!NOTE]
+> The in-memory path is different from the instanced full path, as the instanced full path does not take into account the ForcedExport flag on package exports.
 
 Other fields are available to add to this menu item if needed, see the full documentation on the menu item format below. These fields will only apply to the top level menu item for your mod - the entry point. All other settings will be configured on your own menu class that was created in the previous step.
 
@@ -140,7 +143,7 @@ This is how each of the text fields will show up in the mod menu:
 
 
 
-Settings, and other actions that can take place, are represented as menu items within a submenu. The various plot variable settings, primarily the three Disable fields and the three ApplySetting fields, are used to set and react to setting status. Each state of a setting will need to be represented as it's own menu item. Menu items can also be set to open additional submenus, which can help you further organize your settings.
+Settings, and other actions that can take place, are represented as menu items within a submenu. The various plot variable settings, primarily the three Display fields and the three ApplySetting fields, are used to set and react to setting status. Each state of a setting will need to be represented as it's own menu item. Menu items can also be set to open additional submenus, which can help you further organize your settings.
 
 Your top level mod menu that you installed into the coalesced at the start of the tutorial is, itself, a ModSettingItemData, so any of the available fields can also be applied to it.
 
@@ -198,7 +201,7 @@ You will need to specify the package file and export path in the header of your 
 >sTitle="sTitle from coalesced"
 >sSubtitle="sSubtitle from coalesced"
 +menuItems=(sLeftText="Example Coalesced Setting", sRightText="DISABLED", sActionText="Enable", sDescriptionTitleText="Description Title", sDescriptionText="This setting is configured in coalesced! This setting is disabled.", Images=("GUI_MOD_TemplateMod.Images_Example"), ApplySettingBools=(2082), DisplayBool=-2082)
-+menuItems=(sLeftText="Example Coalesced Setting", sRightText="ENABLED", sActionText="Disable", sDescriptionTitleText="Description Title", sDescriptionText="This setting is configured in coalesced! This setting is enabled.", Images=("GUI_MOD_TemplateMod.Images_Example"), ApplySettingBools=(-2082), DisplayBool=2082)```
++menuItems=(sLeftText="Example Coalesced Setting", sRightText="ENABLED", sActionText="Disable", sDescriptionTitleText="Description Title", sDescriptionText="This setting is configured in coalesced! This setting is enabled.", Images=("GUI_MOD_TemplateMod.Images_Example"), ApplySettingBools=(-2082), DisplayBool=2082)
 ```
 
 ### Working with Plot Ints
@@ -252,11 +255,17 @@ As part of a coalesced menuItem: `SubMenuClassName="TemplateMod_ModSettingsSubme
 
 ### Compatibility with other mods
 
-One feature exists that allows you to configure the visibility of settings based on the presence of other mods. This allows you to customize your setting behavior to allow for compatibility when other mods may override. The `displayRequiredPackageExports` property allows you to put in some fully instanced paths to package exports. If they are all visible, the item will be displayed. You can prepend each string with a "!" to invert the behavior, and only display if the export is not present in the game.
+Sometimes you would like to configure your settings based on the presence of other mods. For example, in the Community Patch, some settings need to be disabled when LE1DP is installed, as that mod will override the settings behavior. The DisplayRequiredPackageExports feature allows you to do this.
 
-You can use this to depend on the presence of a mods GlobalTlk file, which is required for every DLC mod and will always be loaded by the game. 
+The `displayRequiredPackageExports` property will accept a list of in-memory paths. If all of these exports are loaded in memory when the menu is opened, the setting item will be displayed. If at least one is not present, the setting item will not be visible. You can prepend each path with a "!" to invert the behavior, and only display if the export is not present in the game. 
 
-For example, `displayRequiredPackageExports = ("DLC_MOD_DiversityLE1_GlobalTlk.GlobalTlk_tlk")` will configure the menu item to only be visible when the LE1 Diversity Project mod is installed. The community patch uses this feature to disable settings that are entirely overridden by LE1DP.
+As above, please note the difference between in-memory path and fully instanced path. The ForcedExport flag matters in this scenario, and will affect the path.
+
+You can use this to, for example, depend on the presence of a mod's GlobalTlk export, which is required for every DLC mod and will always be loaded in-memory by the game. A setting configured in this way will only be visible when that other mod is loaded. 
+
+For example, `displayRequiredPackageExports = ("DLC_MOD_DiversityLE1_GlobalTlk.GlobalTlk_tlk")` will configure the menu item to only be visible when the LE1 Diversity Project mod is installed. The community patch uses this feature to disable settings that are entirely overridden by LE1DP. Since the GlobalTlk file is always loaded in-memory when DiversityLE1 DLC folder is installed, the setting will be visible when the DLC is installed. 
+
+In the example of the Community Patch, the setting requiring LE1DP has `disabled` set to true, as the setting should not be configurable in that state. Both menu items that would allow you to configure the setting (when LE1DP is not present) need to have the inverse displayRequiredPackageExports setting applied, for example `displayRequiredPackageExports = ("!DLC_MOD_DiversityLE1_GlobalTlk.GlobalTlk_tlk")`.
 
 # 4. Affect the game with your settings
 
