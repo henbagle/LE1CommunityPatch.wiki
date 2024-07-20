@@ -38,6 +38,9 @@ Each submenu you create will be it's own class, a subclass of the `ModSettingsSu
 
 In the ME3Tweaks Mod Manager, right-click on your mod and select "Add starter-kit content to DLC mod". Click on "Add mod settings menu stub" and wait for the operation to complete. Once this is done, your menu has been created in your mod's DLC folder. If you open up the DLC folder, you will find a few new files have been created which will contain your menu and it's resources.
 
+![ME3Tweaks mod settings menu stub](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/m3%20stub.png?raw=true)
+![new created files from m3 stub](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/starter%20kit.png?raw=true)
+
 **ConfigDelta-ModSettingsMenu.m3cd** - The [ConfigDelta](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) file which installs your mod into the settings menu. Configure the "top-level" data for your mod here. You can also configure your entire menu from this file if you wish.
 
 **DLC_MOD_ExampleMod_ModSettingsSubmenus.pcc** - Package file which contains the unique class for your mod submenu. You can configure your entire menu from this file, or from the coalesced delta file. Any nested submenus you create should also live in this file.
@@ -83,6 +86,8 @@ Your submenu can be configured in one of two ways. Both methods work the exact s
 This guide will use the Script Editor tab/properties to edit, as it provides syntax highlighting, but the data struct format would be the same for coalesced. An example of coalesced format will be shown at the end.
 
 ## Configuring the Menu
+
+![configuring a submenu in package editor](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/submenu.png?raw=true)
 
 Your menu class itself has several fields that need to be set. Primarily, this is the Title and Subtitle fields that are shown at the top of the menu. The following fields are available for configuration on the ModSettingsSubmenu class:
 
