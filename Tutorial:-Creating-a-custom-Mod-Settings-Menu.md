@@ -28,8 +28,27 @@ You should be familiar with the following concepts at a basic level before start
 
 Each mod using the mod menu will have it's own top level submenu. For some mods, like the LE1 Community Patch, this is all you will need. More complicated mods may require additional submenus nested within your mod's menu to better organize the settings. An extreme example would be Project Variety for LE3, which uses a large number of submenus to customize character appearances in nearly every scene of the game. **Plan your submenu structure before you start creating menus.** 
 
-You need to create a package file in your mod that contains all of your submenus. This should not be a level file. I would recommend this file being dedicated to your menu settings. For this example, this file is called `TemplateMod_ModSettingsSubmenus.pcc` and lives in my CookedPCConsole folder in my mod's DLC folder. Your package file should be called something else relevant to your mod.
+As of ME3Tweaks Mod Manager 9.0, a starter kit option exists to set up your menu for you. This tutorial will show how to use this option. A collapsed section later on will show you how to create a settings menu by hand. This will be necessary if you ever want to create a nested submenu, or do anything a bit more complex.
 
+You need to have a package file in your mod that contains all of your submenus. This should not be a level file. I would recommend this file being dedicated to your menu settings. For this example, this file is called `TemplateMod_ModSettingsSubmenus.pcc` and lives in my CookedPCConsole folder in my mod's DLC folder. Your package file should be called something else relevant to your mod. Mod manager will create this file for you.
+
+Each submenu you create will be it's own class, a subclass of the `ModSettingsSubmenu` class that is shipped with LE1CP.
+
+# 1. Create your Menu
+
+In the ME3Tweaks Mod Manager, right-click on your mod and select "Add starter-kit content to DLC mod". Click on "Add mod settings menu stub" and wait for the operation to complete. Once this is done, your menu has been created in your mod's DLC folder. If you open up the DLC folder, you will find a few new files have been created which will contain your menu and it's resources.
+
+**ConfigDelta-ModSettingsMenu.m3cd** - The [ConfigDelta](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) file which installs your mod into the settings menu. Configure the "top-level" data for your mod here. You can also configure your entire menu from this file if you wish.
+
+**DLC_MOD_ExampleMod_ModSettingsSubmenus.pcc** - Package file which contains the unique class for your mod submenu. You can configure your entire menu from this file, or from the coalesced delta file. Any nested submenus you create should also live in this file.
+
+**GUI_Images_DLC_MOD_ExampleMod.pcc** - Package file which contains your menu images.
+
+You will be editing these three files to customize the contents of your menu, and editing other vanilla game files to react to your settings.
+
+If you would like to create a submenu by hand, the instructions are below:
+<details>
+<summary>Creating a submenu by hand</summary>
 # 1. Create a New Class 
 
 Each submenu will be it's own class, a subclass of the `ModSettingsSubmenu` class that is shipped with LE1CP. Clone over the `ModSettingsSubmenu_Template` class from the template mod into your submenu PCC using the Clone all References option. Extra data getting pulled over is expected, this can be safely ignored.
@@ -52,10 +71,13 @@ Add the following section to your .M3CD file to install your submenu into the to
 [BioUI.ini ModSettings_Submenus_LE1CP.ModSettingsSubmenu_Root]
 +menuItems=(srCenterText=78888723, srDescriptionTitleText=78888724, srDescriptionText=78888725, Images=("GUI_MOD_TemplateMod.Images_Example"), SubmenuClassName="TemplateMod_ModSettingsSubmenus.ModSettingsSubmenu_MySuperCoolMod")
 ```
+</details>
+2. Configure your Top Level Submenu
+Open up the ConfigDelta-ModSettingsMenu.m3cd file in a text editor.
 
-The menu item options in this coalesced block must configured to your mod for the menu to be installed correctly. SubmenuClassName, at a minimum, needs to be correct for your menu to work at all.
+The menu item options in this coalesced block must configured to your mod for the menu to be installed correctly. SubmenuClassName, at a minimum, needs to be correct for your menu to work at all. If you created your menu with the Mod Manager, everything will be working, but you will want to customize the strings to fit your needs.
 
-**SubmenuClassName**: This should be the in-memory path of the class you just created. This can be found in the metadata tab (In-Memory Path). Please remember that your class name must be renamed from the template class name that is shipped with the mod in step 1.
+**SubmenuClassName**: The in-memory path of the created top-level submenu class. This can be found in the metadata tab (In-Memory Path). If you use the mod manager stub, this will be properly filled out for you.
 
 For example, if your class was called "Submenu4" nested inside a package export called "MySubmenus" in the file "CoolModMenu.pcc", the path would be `CoolModMenu.MySubmenus.Submenu4`.
 
@@ -72,15 +94,14 @@ For example, if your class was called "Submenu4" nested inside a package export 
 
 Other fields are available to add to this menu item if needed, see the full documentation on the menu item format below. These fields will only apply to the top level menu item for your mod - the entry point. All other settings will be configured on your own menu class that was created in the previous step.
 
-Once this coalesced file is configured properly, you should now be able to apply your mod in the mod manager and see your menu installed, like the following image. This image uses the example stringrefs and images that are shipped in the template mod. Editing the stringref of the matching field in the coalesced will update the text as shown.
+Once this coalesced file is configured properly, you should now be able to apply your mod in the mod manager and see your menu installed, like the following image. This image uses the example stringrefs and images that are shipped in the template mod. The mod manager placeholder will have a slightly different set of example data. Editing the stringref of the matching field in the coalesced will update the text as shown.
 
 ![installed top level menu](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/installed%20top%20level%20menu.png?raw=true)
-
 # 3. Configure your Submenu
 
 Your submenu can be configured in one of two ways. Both methods work the exact same, but the method you use to edit it is up to you.
 
-1. You can directly modify the DefaultProperties object for your class. This method provides type safety and syntax highlighting, but it can be harder to work with outside of LEX. Once configured, you can also make any edits using the properties tab in the Package Editor.
+1. You can directly modify the DefaultProperties object for your menu class. This method provides type safety and syntax highlighting, but it can be harder to work with outside of LEX. Once configured, you can also make any edits using the properties tab in the Package Editor.
 2. You can edit your custom class using Coalesced changes from your M3CD file. No syntax highlighting, but can be easier to copy and paste from outside of LEX. If you are used to working on Coalesced in LE2/3 you will be most familiar with this option.
 
 This guide will use the Script Editor tab/properties to edit, as it provides syntax highlighting, but the data struct format would be the same for coalesced. An example of coalesced format will be shown at the end.
@@ -223,8 +244,19 @@ For ApplySettingInts, the menu item will set the given plot int to the given val
 
 ### Working with Images
 
-Multiple images can be added to any menu item, however they are little bastards and must be set up very precisely. Unfortunately, each image needs to be referenced in it's own SWF. You will need to have the JPEXS Flash Decompiler installed to configure images. I suggest having your own package file for images, however they can be in any file you'd like (just not a level file)
+Multiple images can be added to any menu item. Unfortunately, each image needs to be referenced in it's own SWF. You will need to have the JPEXS Flash Decompiler installed to configure images. I suggest having your own package file for images, however they can be in any file you'd like (just not a level file). Images must be in a 1024x512 resolution and be stored in DXT1 format.
 
+In the latest Nightly versions of Legendary Explorer, a tool has been added to make creating mod settings images easier. Go to the Create menu and select "Create blank texture". When configured properly, this will generate a texture and properly referenced SWF for you in the current package file. The settings outlined in the following image must be followed to create a texture properly. The name you can change of course.
+
+Once your texture is created, you can go to the Texture tab in Package Editor and select Import from File. Remember, your source image must be in a 1024x512 resolution.
+
+You can load your images in your settings by using the in-memory path. A list of in-memory paths to the GfxMovieInfo export (not the texture export!) should be provided to settings as follows.
+
+`Images = ("GUI_MOD_TemplateMod.Images_MyImageThatIMade"),`
+
+In case you would ever like to create images manually, the full instructions are hidden in the below section.
+<details>
+<summary>**Manually creating images**</summary>
 Clone the "Images_Example" export from the GUI_MOD_TemplateMod.pcc file in the template settings mod into your images file. You must clone the GfxMovieInfo export. This will pull the associated Texture2D export along with it.
 
 Each image must have a unique name, and it must match the export name of the Texture2D. Rename both exports, you must leave the "_I1" after the name of the Texture2D. At this point, you can replace the texture with your desired image. Images must be in a 1024x512 resolution and be stored in DXT1 format.
@@ -240,6 +272,7 @@ Go to the `DefineExternalImage2` item under the images folder.  Right click, and
 ![swf image](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/swf%20image.png?raw=true)
 
 At this point, you can save the swf file and re-import it back into your package file with the "Import Saved File" button in LEX. With any luck, your image will be properly referenceable in your menu item.
+</details>
 
 ### Nesting Submenus
 
