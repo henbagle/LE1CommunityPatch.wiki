@@ -49,7 +49,7 @@ You will be editing these three files to customize the contents of your menu, an
 If you would like to create a submenu by hand, the instructions are below:
 <details>
 <summary>Creating a submenu by hand</summary>
-# 1. Create a New Class 
+1. Create a New Class 
 
 Each submenu will be it's own class, a subclass of the `ModSettingsSubmenu` class that is shipped with LE1CP. Clone over the `ModSettingsSubmenu_Template` class from the template mod into your submenu PCC using the Clone all References option. Extra data getting pulled over is expected, this can be safely ignored.
 
@@ -59,7 +59,7 @@ Each submenu will be it's own class, a subclass of the `ModSettingsSubmenu` clas
 
 A new file with custom submenu set up. The exports nested under export 1 are what get cloned over, exports 77 and 78 are the custom submenu for this mod.
 
-# 2. Install the Top Level Submenu in Coalesced
+2. Install the Top Level Submenu in Coalesced
 
 Your new submenu class now must be installed into the settings menu framework to show up in the "top level" of submenus. You may skip this step if your submenu will be accessed from within another menu you are working on.
 
@@ -72,7 +72,7 @@ Add the following section to your .M3CD file to install your submenu into the to
 +menuItems=(srCenterText=78888723, srDescriptionTitleText=78888724, srDescriptionText=78888725, Images=("GUI_MOD_TemplateMod.Images_Example"), SubmenuClassName="TemplateMod_ModSettingsSubmenus.ModSettingsSubmenu_MySuperCoolMod")
 ```
 </details>
-2. Configure your Top Level Submenu
+# 2. Configure your Top Level Submenu
 Open up the ConfigDelta-ModSettingsMenu.m3cd file in a text editor.
 
 The menu item options in this coalesced block must configured to your mod for the menu to be installed correctly. SubmenuClassName, at a minimum, needs to be correct for your menu to work at all. If you created your menu with the Mod Manager, everything will be working, but you will want to customize the strings to fit your needs.
@@ -246,7 +246,11 @@ For ApplySettingInts, the menu item will set the given plot int to the given val
 
 Multiple images can be added to any menu item. Unfortunately, each image needs to be referenced in it's own SWF. You will need to have the JPEXS Flash Decompiler installed to configure images. I suggest having your own package file for images, however they can be in any file you'd like (just not a level file). Images must be in a 1024x512 resolution and be stored in DXT1 format.
 
+![create texture menu](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/create%20menu.png?raw=true)
+
 In the latest Nightly versions of Legendary Explorer, a tool has been added to make creating mod settings images easier. Go to the Create menu and select "Create blank texture". When configured properly, this will generate a texture and properly referenced SWF for you in the current package file. The settings outlined in the following image must be followed to create a texture properly. The name you can change of course.
+
+![create texture dialog](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/create%20texture%20dialog.png?raw=true)
 
 Once your texture is created, you can go to the Texture tab in Package Editor and select Import from File. Remember, your source image must be in a 1024x512 resolution.
 
