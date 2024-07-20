@@ -46,32 +46,8 @@ In the ME3Tweaks Mod Manager, right-click on your mod and select "Add starter-ki
 
 You will be editing these three files to customize the contents of your menu, and editing other vanilla game files to react to your settings.
 
-If you would like to create a submenu by hand, the instructions are below:
-<details>
-<summary>Creating a submenu by hand</summary>
-1. Create a New Class 
+If you would like to create a submenu by hand, [a tutorial is available here.](https://github.com/henbagle/LE1CommunityPatch/wiki/Tutorial:-Manually-creating-a-settings-class)
 
-Each submenu will be it's own class, a subclass of the `ModSettingsSubmenu` class that is shipped with LE1CP. Clone over the `ModSettingsSubmenu_Template` class from the template mod into your submenu PCC using the Clone all References option. Extra data getting pulled over is expected, this can be safely ignored.
-
-**The submenu class name must be globally unique.** The easiest way to rename it is by renaming the class in script editor and clicking 'Compile'. Alternatively you can rename both the class and it's defaults object in the Metadata tab. You should name the class something to do with your mod, or which submenu it will be. 
-
-![set up new class](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/set%20up%20new%20class.png?raw=true)
-
-A new file with custom submenu set up. The exports nested under export 1 are what get cloned over, exports 77 and 78 are the custom submenu for this mod.
-
-2. Install the Top Level Submenu in Coalesced
-
-Your new submenu class now must be installed into the settings menu framework to show up in the "top level" of submenus. You may skip this step if your submenu will be accessed from within another menu you are working on.
-
-This step happens entirely within a text editor, using the new [M3CD Coalesced Delta feature](https://github.com/ME3Tweaks/ME3TweaksModManager/blob/staticfiles/documentation/configdelta.md) of the ME3Tweaks Mod Manager. Please read the tutorial on that feature for more details of how to set it up.
-
-Add the following section to your .M3CD file to install your submenu into the top level settings menu:
-
-```
-[BioUI.ini ModSettings_Submenus_LE1CP.ModSettingsSubmenu_Root]
-+menuItems=(srCenterText=78888723, srDescriptionTitleText=78888724, srDescriptionText=78888725, Images=("GUI_MOD_TemplateMod.Images_Example"), SubmenuClassName="TemplateMod_ModSettingsSubmenus.ModSettingsSubmenu_MySuperCoolMod")
-```
-</details>
 # 2. Configure your Top Level Submenu
 Open up the ConfigDelta-ModSettingsMenu.m3cd file in a text editor.
 
@@ -258,25 +234,7 @@ You can load your images in your settings by using the in-memory path. A list of
 
 `Images = ("GUI_MOD_TemplateMod.Images_MyImageThatIMade"),`
 
-In case you would ever like to create images manually, the full instructions are hidden in the below section.
-<details>
-<summary>**Manually creating images**</summary>
-Clone the "Images_Example" export from the GUI_MOD_TemplateMod.pcc file in the template settings mod into your images file. You must clone the GfxMovieInfo export. This will pull the associated Texture2D export along with it.
-
-Each image must have a unique name, and it must match the export name of the Texture2D. Rename both exports, you must leave the "_I1" after the name of the Texture2D. At this point, you can replace the texture with your desired image. Images must be in a 1024x512 resolution and be stored in DXT1 format.
-
-![renamed image](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/renamed%20image.png?raw=true)
-
-Next, open the GfxMovieInfo export through the Scaleform tab. Go to `ExporterInfo` under the others folder and click edit at the bottom right. Change the swfName property to exactly match the name of your GfxMovieInfo export. Press save.
-
-![swf name](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/swf%20name.png?raw=true)
-
-Go to the `DefineExternalImage2` item under the images folder.  Right click, and go into Raw Edit. Change the fileName property to exactly match the name of your Texture2D export. You must leave the ".tga" at the end. Press save. Hopefully the image will now show up within JPEXS, but it may still work if it does not.
-
-![swf image](https://github.com/henbagle/LE1CommunityPatch/blob/main/Images/MSMTutorial/swf%20image.png?raw=true)
-
-At this point, you can save the swf file and re-import it back into your package file with the "Import Saved File" button in LEX. With any luck, your image will be properly referenceable in your menu item.
-</details>
+In case you would ever like to create images manually, [a tutorial is available here.](https://github.com/henbagle/LE1CommunityPatch/wiki/Tutorial:-Manually-creating-a-settings-menu-image)
 
 ### Nesting Submenus
 
