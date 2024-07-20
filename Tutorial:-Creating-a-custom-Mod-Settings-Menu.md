@@ -56,20 +56,19 @@ Open up the ConfigDelta-ModSettingsMenu.m3cd file in a text editor.
 
 The menu item options in this coalesced block must configured to your mod for the menu to be installed correctly. SubmenuClassName, at a minimum, needs to be correct for your menu to work at all. If you created your menu with the Mod Manager, everything will be working, but you will want to customize the strings to fit your needs.
 
-**SubmenuClassName**: The in-memory path of the created top-level submenu class. This can be found in the metadata tab (In-Memory Path). If you use the mod manager stub, this will be properly filled out for you.
+The following settings are what ships with the starter kit, and should be customized as you see fit.
 
-For example, if your class was called "Submenu4" nested inside a package export called "MySubmenus" in the file "CoolModMenu.pcc", the path would be `CoolModMenu.MySubmenus.Submenu4`.
+| Field Name        | Description                                                  |
+| ----------------- | ------------------------------------------------------------ |
+| SubmenuClassName  | The in-memory path of the created top-level submenu class. This can be found in the metadata tab (In-Memory Path). If you use the mod manager stub, this will be properly filled out for you. |
+| srCenterText      | The TLK string ID for the name of this submenu. |
+| srDescriptionTitleText| The TLK string ID for the header at the top of the description section for this submenu. |
+| srDescriptionText | The TLK string ID for the description that will show up when you select this submenu. |
+| Images            | A list of in-memory paths for images that will show up when selecting this submenu. See the below section on Images. |
 
-**srCenterText:** The TLK string ID for the name of this submenu
-
-**srDescriptionTitleText:** The TLK string ID for the header at the top of the description section for this submenu
-
-**srDescriptionText:** The TLK string ID for the description that will show up when you select this submenu
-
-**Images:** A list of in-memory paths for images that will show up when selecting this submenu. See the below section on Images.
 
 > [!NOTE]
-> The in-memory path is different from the instanced full path, as the instanced full path does not take into account the ForcedExport flag on package exports.
+> The in-memory path is different from the instanced full path, as the instanced full path does not take into account the ForcedExport flag on package exports. For example, if your class was called "Submenu4" nested inside a package export called "MySubmenus" in the file "CoolModMenu.pcc", the path would be `CoolModMenu.MySubmenus.Submenu4`.
 
 Other fields are available to add to this menu item if needed, see the full documentation on the menu item format below. These fields will only apply to the top level menu item for your mod - the entry point. All other settings will be configured on your own menu class that was created in the previous step.
 
