@@ -44,9 +44,15 @@ To recap, here is an example .m3cd file adding two files to the Citadel Wards.
 +Levels=(Levelname="BIOA_ElcorShop", LoadIfPrefix("BIOA_STA60_02b"), StateId=2508)
 ```
 
-This configuration will load a level file called BIOA_ElcorConsoleTest.pcc whenever you are in the wards. 
+This configuration will load a level file called BIOA_ElcorConsoleTest.pcc whenever you are in the wards. Whenever Morlan's shop is loaded by the game, an additional file called BIOA_ElcorShop.pcc will also be loaded, but only if bool 2608 (Noveria_Done) is true. In this example, an Elcor shop could be additionally loaded to the Lower Markets, with some additional console command added for the entire wards.
 
-Additionally, whenever Morlan's shop (STA60_02b) is loaded by the game, an additional file called BIOA_ElcorShop.pcc will also be loaded, but only if bool 2608 (Noveria_Done) is true. In this example, an Elcor shop could be additionally loaded to the Lower Markets, with some additional console command added for the entire wards.
+## Requiring the Framework
+
+To keep your mod's dependencies clear for users, we recommend that you state on your mod page that your mod depends on the LE1 Community Patch, and that you add a line to your moddesc.ini file that prevents your mod from being installed unless a recent version of the LE1 Community Patch is installed. Since the sideloader framework is bundled with the patch, this should ensure the dependency is always present.
+
+Add the following line to the [ModInfo] section of your moddesc.ini file to require the patch. You must be targeting moddesc 8.0 or higher to use this feature.
+
+`requireddlc = DLC_MOD_LE1CP[minversion=2.0]`
 
 ## Tips and Tricks
 
