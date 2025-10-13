@@ -11,9 +11,12 @@ Add a new .m3cd file to your mod's CookedPCConsole folder that starts with `Conf
 +Levels=(LevelName="YOUR_LEVEL_NAME_HERE", LoadIfPrefix("BIOA_UNC10_01", "BIOA_UNC10_02"))
 ```
 
-Above is a template for your .m3cd file. The first line tells the mod manager to merge into the added Sideloader Framework class. Each subsequent line, starting with `+Levels=`, will add an instruction on how to load a single level added by your mod. Each level you add should have it's own line.
+Above is a template for your .m3cd file. The first line tells the mod manager to merge into the added Sideloader Framework class, while the second line is a template for adding a level into the game.
 
-An object in the Levels array is an instruction struct of the following format:
+## Configuring Levels
+For each additional level you would like to be streamed in to the game, you will add an item to the Levels array with a new line in your config delta file. This item is an instruction set on when/where your file should be loaded or visible. The primary feature is to pick existing levels in the game that your added level will be loaded alongside. Additionally, there are options to gate your level load off of plot bools or conditionals.
+
+An item in the Levels array is an instruction struct of the following format:
 
 ```
 struct SideloadInstruction 
@@ -36,7 +39,8 @@ Here is how each field in the struct affects the streaming of the game:
 | **StateId**            | Integer         | Optional. If specified and greater than zero, the plot boolean of the given ID will be checked when your file is loaded. If false, your file will not be loaded or visible. Be careful, as this boolean becoming true can cause an unexpected blocking load. |
 | **MatchGameStreaming** | Boolean         | Optional. This feature only matters when your LevelName is a level that is **already present** in the game's streaming system. If true, your file will adhere to the game streaming behavior, in addition to sideloader settings. If false, this level will only ever be visible based on the sideloader configuration, and not BioTriggerStreams. You can use this flag to extend when a vanilla file is loaded into additional parts of the map. |
 
-To recap, here is an example .m3cd file adding two files to the Citadel Wards.
+## Example Configuration
+Here is an example .m3cd file adding two files to the Citadel Wards.
 
 ```
 [BioGame.ini SFXGame.SideloaderFramework]
