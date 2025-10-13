@@ -6,7 +6,7 @@ LE1 Community Patch inserts a new class into the basegame to handle the sideload
 
 Add a new .m3cd file to your mod's CookedPCConsole folder that starts with `ConfigDelta-`. For example, Mako Squadmate Banter's file is called `ConfigDelta-MakoAmbientsSideload.m3cd`. 
 
-```
+```ini
 [BioGame.ini SFXGame.SideloaderFramework]
 +Levels=(LevelName="YOUR_LEVEL_NAME_HERE", LoadIfPrefix("BIOA_UNC10_01", "BIOA_UNC10_02"))
 ```
@@ -18,7 +18,7 @@ For each additional level you would like to be streamed in to the game, you will
 
 An item in the Levels array is an instruction struct of the following format:
 
-```
+```c++
 struct SideloadInstruction 
 {
     var string LevelName;
@@ -42,7 +42,7 @@ Here is how each field in the struct affects the streaming of the game:
 ## Example Configuration
 Here is an example .m3cd file adding two files to the Citadel Wards.
 
-```
+```ini
 [BioGame.ini SFXGame.SideloaderFramework]
 +Levels=(LevelName="BIOA_ElcorConsoleTest", LoadIfPrefix("BIOA_STA60"))
 +Levels=(Levelname="BIOA_ElcorShop", LoadIfPrefix("BIOA_STA60_02b"), StateId=2508)
