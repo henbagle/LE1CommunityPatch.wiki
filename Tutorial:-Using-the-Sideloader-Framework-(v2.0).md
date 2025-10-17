@@ -62,4 +62,7 @@ Add the following line to the [ModInfo] section of your moddesc.ini file to requ
 
 - You should use the Streaming Levels HUD ASI to see which levels are loading where, and to ensure your level is getting properly loaded at the right time. The framework handles loaded vs visible state of your level based on the specified LoadIfPrefix levels. If one is visible, your level will be visible. If none are visible but one is loaded, your file will be loaded etc.
 - It is pretty easy to accidentally cause a "blocking load" through misconfiguration of this mod. This is where your level goes directly from unloaded to visible and a "Loading..." popup is briefly displayed on screen. **I recommend rigorous testing of your added level** and it's configuration to ensure this doesn't happen, especially when using the Conditional or State loading features.
-- A LoadIfPrefix of "BIOA" would load your added file at *all times*, however this does not ensure that your file loads first! Please look into adding a Startup file to your mod if you would like to add something globally available like that.
+- A LoadIfPrefix of "BIOA" or "" would load your added file at *all times*, however this does not ensure that your file loads first! Please look into adding a Startup file to your mod if you would like to add something globally available like that.
+
+## Troubleshooting
+- If LoadIfPrefix has no items empty or is missing, your level will not be loaded. If you instead mean to load your level at all times, provide an empty string, or "BIOA" as a prefix.
