@@ -8,7 +8,7 @@ Add a new .m3cd file to your mod's CookedPCConsole folder that starts with `Conf
 
 ```ini
 [BioGame.ini SFXGame.SideloaderFramework]
-+Levels=(LevelName="YOUR_LEVEL_NAME_HERE", LoadIfPrefix("BIOA_UNC10_01", "BIOA_UNC10_02"))
++Levels=(LevelName="YOUR_LEVEL_NAME_HERE", LoadIfPrefix=("BIOA_UNC10_01", "BIOA_UNC10_02"))
 ```
 
 Above is a template for your .m3cd file. The first line tells the mod manager to merge into the added Sideloader Framework class, while the second line is a template for adding a level into the game.
@@ -44,8 +44,8 @@ Here is an example .m3cd file adding two files to the Citadel Wards.
 
 ```ini
 [BioGame.ini SFXGame.SideloaderFramework]
-+Levels=(LevelName="BIOA_ElcorConsoleTest", LoadIfPrefix("BIOA_STA60"))
-+Levels=(Levelname="BIOA_ElcorShop", LoadIfPrefix("BIOA_STA60_02b"), StateId=2508)
++Levels=(LevelName="BIOA_ElcorConsoleTest", LoadIfPrefix=("BIOA_STA60"))
++Levels=(Levelname="BIOA_ElcorShop", LoadIfPrefix=("BIOA_STA60_02b"), StateId=2508)
 ```
 
 This configuration will load a level file called BIOA_ElcorConsoleTest.pcc whenever you are in the wards. Whenever Morlan's shop is loaded by the game, an additional file called BIOA_ElcorShop.pcc will also be loaded, but only if bool 2608 (Noveria_Done) is true. In this example, an Elcor shop could be additionally loaded to the Lower Markets, with some additional console command added for the entire wards.
